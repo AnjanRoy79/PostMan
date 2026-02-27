@@ -1,0 +1,262 @@
+{
+  "info": {
+    "_postman_id": "1aa8fe5d-4ace-4f50-9463-2ded79a9727c",
+    "name": "BasicAPIRequest",
+    "description": "These are basic APi test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "46345371",
+    "_collection_link": "https://go.postman.co/collection/46345371-1aa8fe5d-4ace-4f50-9463-2ded79a9727c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "SingleUserRequest",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Status Code\r",
+              "pm.test(\"To test for status code 200\", () => {\r",
+              "    pm.expect(pm.response.code).to.eq(200);\r",
+              "});\r",
+              "// status message\r",
+              "pm.test(\"Test for status message OK\", () => {\r",
+              "    pm.expect(pm.response.status).to.eq(\"OK\");\r",
+              "});\r",
+              "\r",
+              "// response time should be below 50ms\r",
+              "pm.test(\"Test for response time should be below 50 ms\", () => {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(50);\r",
+              "});\r",
+              "\r",
+              "// response time should be below 20ms\r",
+              "pm.test(\"Test for response time should be below 20 ms\", () => {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(20);\r",
+              "});\r",
+              "\r",
+              "// check response header\r",
+              "pm.test(\"To test header value\", () => {\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");\r",
+              "});\r",
+              "\r",
+              "// check cookies\r",
+              "pm.test(\"test for cookies AEC present\", () => {\r",
+              "    pm.expect(pm.response.cookies.has(\"AEC\")).to.be.true;\r",
+              "});\r",
+              "\r",
+              "// syntax to get the payload form server\r",
+              "let res = pm.response.json(); //json() is predifined class in JS\r",
+              "\r",
+              "// test id should be 2\r",
+              "pm.test(\"To test for id should be 2\", () => {\r",
+              "    pm.expect(res.data.id).to.eq(2);\r",
+              "});\r",
+              "\r",
+              "// first_name\": \"Janet\"\r",
+              "pm.test(\"Test for first name should be janet\", () => {\r",
+              "    pm.expect(res.data.first_name).to.eq(\"Janet\");\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "reqres_dce1220dd31f4daf9149d6396d70f5bc",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{Base URL}}/api/users/2",
+          "host": [
+            "{{Base URL}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ListOfUsers",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "pm.test(\"test for status code 200\",()=>{\r",
+              "    pm.expect(pm.response.code).to.eq(200);\r",
+              "    \r",
+              "})\r",
+              "\r",
+              "//validation of Json body\r",
+              "let res=pm.response.json();\r",
+              "\r",
+              "//total should 12\r",
+              "pm.test(\"Test for total should be 12\",()=>{\r",
+              "    pm.expect(res.total).to.eq(12)\r",
+              "})\r",
+              "\r",
+              "//for 5th object test for  \"first_name\": \"George\"\r",
+              "pm.test(\"Test for first name should be George\",()=>{\r",
+              "    pm.expect(res.data[4].first_name).to.eq(\"George\"); // using array of the JSON\r",
+              "})\r",
+              "\r",
+              "pm.test(\"Test for last name should be Howell \"), ()=>{\r",
+              "    pm.expect(res.data[5].last_name).to.eq(\"Howell\");\r",
+              "}\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "reqres_dce1220dd31f4daf9149d6396d70f5bc",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{Base URL}}/api/users?page=2",
+          "host": [
+            "{{Base URL}}"
+          ],
+          "path": [
+            "api",
+            "users"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CreateNewUser",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Test for status code 201\"),()=>{\r",
+              "    pm.expect(pm.response.code).to.eq(201);\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "reqres-free-v1",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Anjan\",\r\n    \"job\": \"Test Engineer\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Base URL}}/api/users",
+          "host": [
+            "{{Base URL}}"
+          ],
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "Base URL",
+      "value": "https://reqres.in",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+{
+  "info": {
+    "_postman_id": "d6a2a556-1290-4b51-b173-cf12fb9e62ee",
+    "name": "CapstoneProjectAPI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "46345371",
+    "_collection_link": "https://go.postman.co/collection/46345371-d6a2a556-1290-4b51-b173-cf12fb9e62ee?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "T1AddUser",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Status Code\r",
+              "pm.test(\"To test for status code 201\", () => {\r",
+              "    pm.expect(pm.response.code).to.eq(201);\r",
+              "});\r",
+              "\r",
+              "//Status message\r",
+              "pm.test(\"To test for status message\", () => {\r",
+              "    pm.expect(pm.response.status).to.eq(\"Created\");\r",
+              "});\r",
+              "\r",
+              "let tokenValue=pm.response.json().token;\r",
+              "pm.environment.set(\"FirstToken\", tokenValue);\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "let time=new Date().getTime();\r",
+              "let newEmail=\"anjan\"+time+\"@gmail.com\";\r",
+              "pm.environment.set(\"email\", newEmail);\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstName\": \"Anjan\",\r\n    \"lastName\": \"Roy\",\r\n    \"email\": \"{{email}}\",\r\n    \"password\": \"test@123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://thinking-tester-contact-list.herokuapp.com/users",
+          "protocol": "https",
+          "host": [
+            "thinking-tester-contact-list",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "T2GetUser",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Status Code\r",
+              "pm.test(\"To test for status code 200\", () => {\r",
+              "    pm.expect(pm.response.code).to.eq(200);\r",
+              "});\r",
+              "\r",
+              "//Status message\r",
+              "pm.test(\"To test for status message ok\", () => {\r",
+              "    pm.expect(pm.response.status).to.eq(\"OK\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{FirstToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://thinking-tester-contact-list.herokuapp.com/users/me",
+          "protocol": "https",
+          "host": [
+            "thinking-tester-contact-list",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "users",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "T3UpdateUser",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Status Code\r",
+              "pm.test(\"To test for status code 200\", () => {\r",
+              "    pm.expect(pm.response.code).to.eq(200);\r",
+              "});\r",
+              "\r",
+              "//Status message\r",
+              "pm.test(\"To test for status message ok\", () => {\r",
+              "    pm.expect(pm.response.status).to.eq(\"OK\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "let time=new Date().getTime();\r",
+              "let newEmail=\"anjan\"+time+\"@yahoo.com\";\r",
+              "pm.environment.set(\"email1\", newEmail);"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{FirstToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstName\": \"AnjanR\",\r\n    \"lastName\": \"Roy da\",\r\n    \"email\": \"{{email1}}\",\r\n    \"password\": \"test1234\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://thinking-tester-contact-list.herokuapp.com/users/me",
+          "protocol": "https",
+          "host": [
+            "thinking-tester-contact-list",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "users",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "T4LoginUser",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Status Code\r",
+              "pm.test(\"To test for status code 200\", () => {\r",
+              "    pm.expect(pm.response.code).to.eq(200);\r",
+              "});\r",
+              "\r",
+              "//Status message\r",
+              "pm.test(\"To test for status message ok\", () => {\r",
+              "    pm.expect(pm.response.status).to.eq(\"OK\");\r",
+              "});\r",
+              "\r",
+              "let tokenValue1=pm.response.json().token;\r",
+              "pm.environment.set(\"SecondToken\", tokenValue1);\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"anjanroy@gmail.com\",\r\n    \"password\": \"test@12345\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://thinking-tester-contact-list.herokuapp.com/users/login",
+          "protocol": "https",
+          "host": [
+            "thinking-tester-contact-list",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "users",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "T5AddContact",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Status Code\r",
+              "pm.test(\"To test for status code 201\", () => {\r",
+              "    pm.expect(pm.response.code).to.eq(201);\r",
+              "});\r",
+              "\r",
+              "//Status message\r",
+              "pm.test(\"To test for status message\", () => {\r",
+              "    pm.expect(pm.response.status).to.eq(\"Created\");\r",
+              "});\r",
+              "\r",
+              "let idValue=pm.response.json()._id;\r",
+              "pm.environment.set(\"ID\", idValue);"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{SecondToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstName\": \"Jane\",\r\n    \"lastName\": \"Doe\",\r\n    \"birthdate\": \"1979-02-01\",\r\n    \"email\": \"janedoe@gmail.com\",\r\n    \"phone\": \"9005555555\",\r\n    \"street1\": \"1 Main St.\",\r\n    \"street2\": \"Apartment b\",\r\n    \"city\": \"Anytown\",\r\n    \"stateProvince\": \"KS\",\r\n    \"postalCode\": \"32415\",\r\n    \"country\": \"USA\"\r\n}\r\n\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://thinking-tester-contact-list.herokuapp.com/contacts",
+          "protocol": "https",
+          "host": [
+            "thinking-tester-contact-list",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "contacts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "T6GetContactList",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Status Code\r",
+              "pm.test(\"To test for status code 200\", () => {\r",
+              "    pm.expect(pm.response.code).to.eq(200);\r",
+              "});\r",
+              "\r",
+              "//Status message\r",
+              "pm.test(\"To test for status message ok\", () => {\r",
+              "    pm.expect(pm.response.status).to.eq(\"OK\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{SecondToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://thinking-tester-contact-list.herokuapp.com/contacts",
+          "protocol": "https",
+          "host": [
+            "thinking-tester-contact-list",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "contacts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "T8UpdateContact",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Status Code\r",
+              "pm.test(\"To test for status code 200\", () => {\r",
+              "    pm.expect(pm.response.code).to.eq(200);\r",
+              "});\r",
+              "\r",
+              "//Status message\r",
+              "pm.test(\"To test for status message ok\", () => {\r",
+              "    pm.expect(pm.response.status).to.eq(\"OK\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{SecondToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n    \"firstName\": \"Amy\",\r\n    \"lastName\": \"Miller\",\r\n    \"birthdate\": \"1992-02-02\",\r\n    \"email\": \"amiller@gmail.com\",\r\n    \"phone\": \"8005554242\",\r\n    \"street1\": \"13 School St.\",\r\n    \"street2\": \"Apt. 5\",\r\n    \"city\": \"Washington\",\r\n    \"stateProvince\": \"QC\",\r\n    \"postalCode\": \"A1A1A1\",\r\n    \"country\": \"Canada\"\r\n}\r\n\r\n\r\n\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://thinking-tester-contact-list.herokuapp.com/contacts/{{ID}}",
+          "protocol": "https",
+          "host": [
+            "thinking-tester-contact-list",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "contacts",
+            "{{ID}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "T9UpdateContact",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Status Code\r",
+              "pm.test(\"To test for status code 200\", () => {\r",
+              "    pm.expect(pm.response.code).to.eq(200);\r",
+              "});\r",
+              "\r",
+              "//Status message\r",
+              "pm.test(\"To test for status message ok\", () => {\r",
+              "    pm.expect(pm.response.status).to.eq(\"OK\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"To test firstname\", () =>{\r",
+              "    pm.expect(pm.response.json().firstName).to.eq(\"Anna\");\r",
+              "})"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{SecondToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstName\": \"Anna\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://thinking-tester-contact-list.herokuapp.com/contacts/{{ID}}",
+          "protocol": "https",
+          "host": [
+            "thinking-tester-contact-list",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "contacts",
+            "{{ID}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "T10Logout",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Status Code\r",
+              "pm.test(\"To test for status code 200\", () => {\r",
+              "    pm.expect(pm.response.code).to.eq(200);\r",
+              "});\r",
+              "\r",
+              "//Status message\r",
+              "pm.test(\"To test for status message ok\", () => {\r",
+              "    pm.expect(pm.response.status).to.eq(\"OK\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{SecondToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://thinking-tester-contact-list.herokuapp.com/users/logout",
+          "protocol": "https",
+          "host": [
+            "thinking-tester-contact-list",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "users",
+            "logout"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
