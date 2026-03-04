@@ -1,0 +1,14 @@
+# Use this workspace to collaborate
+workspace:
+  id: c40c0e54-a2d3-4caf-9630-a830f7c28aac
+
+localResources:
+  collections:
+    - ..\Assignement_pets.postman_collection.json
+    - ..\BasicAPIRequest.postman_collection.json
+    - ..\CapstoneProjectAPI.postman_collection.json
+    - ..\SA3056HotelAPIS.postman_collection.json
+    - ..\SpecialScenario.postman_collection.json
+  environments:
+    - ..\QA_HoteAP3056I.postman_environment.json
+    - ..\TelcomProject.postman_environment.json
